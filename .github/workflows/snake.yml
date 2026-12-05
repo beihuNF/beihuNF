@@ -1,0 +1,113 @@
+name: Generate Contribution Snake
+
+on:
+  schedule:
+    # Refresh daily at 00:00 UTC (free unlimited Actions on public repos)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/snake.yml"
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Generate GitHub contribution snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg?color_snake=%2338bdf8&color_dots=%23f3eef7,%23fbcfe8,%23f9a8d4,%23f472b6,%23db2777
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%237dd3fc&color_dots=%23161b26,%23311d2d,%236d2852,%23be185d,%23f9a8d4
+
+      - name: Add sprout regrowth animation for seamless loop
+        run: |
+          python3 - <<'PY'
+          import glob
+          import re
+
+          for path in glob.glob("dist/*.svg"):
+              with open(path, "r", encoding="utf-8") as f:
+                  svg = f.read()
+
+              # Center transform origin so each contribution cell scales cleanly in place
+              svg = svg.replace(
+                  ".c{shape-rendering:geometricPrecision;",
+                  ".c{transform-box:fill-box;transform-origin:center;shape-rendering:geometricPrecision;",
+                  1,
+              )
+
+              # Collect cell coordinates for left-to-right staggered regrowth
+              coords = {}
+              for m in re.finditer(r'<rect class="c c(\d+)" x="([0-9.]+)" y="([0-9.]+)"', svg):
+                  coords[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+
+              eats = [
+                  float(m.group(1))
+                  for m in re.finditer(r"@keyframes c\d+\{([0-9.]+)%\{fill:var\(--c\d\)\}", svg)
+              ]
+              if not eats:
+                  continue
+
+              max_eat = max(eats)
+              # Regrow all eaten cells near the end of the cycle so 100% -> 0% loops seamlessly
+              regrow_start = min(max(max_eat + 2.5, 86.0), 94.0)
+              regrow_end = 98.8
+              span = max(regrow_end - regrow_start - 1.4, 2.0)
+
+              xs = [v[0] for v in coords.values()] or [1.0]
+              min_x, max_x = min(xs), max(xs)
+              x_range = max(max_x - min_x, 1.0)
+
+              pattern = re.compile(
+                  r"@keyframes c(\d+)\{([0-9.]+)%\{fill:var\(--(c\d)\)\}([0-9.]+)%,100%\{fill:var\(--ce\)\}\}"
+              )
+
+              def repl(m):
+                  idx, t1, col, t2 = m.group(1), float(m.group(2)), m.group(3), float(m.group(4))
+                  cx, cy = coords.get(idx, (min_x, 0.0))
+                  # Combine x progression, y wave, and deterministic jitter for natural sprouting
+                  norm_x = (cx - min_x) / x_range
+                  jitter = ((int(idx) * 37) % 11) / 11.0 * 0.14
+                  y_wave = (cy / 112.0) * 0.08
+                  offset = min(max(norm_x * 0.78 + jitter + y_wave, 0.0), 1.0)
+
+                  p0 = max(t2 + 0.05, regrow_start + offset * span)
+                  p_pop = min(p0 + 0.02, 98.9)
+                  p1 = min(max(p_pop + 0.63, p_pop + 0.1), 99.3)
+                  p2 = min(max(p1 + 0.70, p1 + 0.1), 99.7)
+                  return (
+                      f"@keyframes c{idx}{{"
+                      f"0%,{t1:.2f}%{{fill:var(--{col});transform:scale(1)}}"
+                      f"{t2:.2f}%,{p0:.2f}%{{fill:var(--ce);transform:scale(1)}}"
+                      f"{p_pop:.2f}%{{fill:var(--{col});transform:scale(0.35)}}"
+                      f"{p1:.2f}%{{fill:var(--{col});transform:scale(1.28)}}"
+                      f"{p2:.2f}%,100%{{fill:var(--{col});transform:scale(1)}}"
+                      f"}}"
+                  )
+
+              svg = pattern.sub(repl, svg)
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(svg)
+              print(f"Enhanced {path}: regrow window {regrow_start:.1f}%..{regrow_end:.1f}%")
+          PY
+
+      - name: Push snake SVGs to output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Publish as a single orphan commit to keep the output branch minimal
+          cd dist
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "chore: update contribution snake"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

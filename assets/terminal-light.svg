@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" text-rendering="geometricPrecision" width="412" height="214" viewBox="0 0 412 214">
+  <defs>
+    <style>
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes termClear { 0%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+      @keyframes cmd1Type {
+        0%      { -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        8%      { -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        100%    { -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+      }
+      @keyframes cur1Move {
+        0%      { opacity: 1; transform: translateX(0px); }
+        8%      { opacity: 1; transform: translateX(116px); }
+        9%,100% { opacity: 0; transform: translateX(116px); }
+      }
+      @keyframes showRow1 { 0%, 9% { opacity: 0; } 10%, 100% { opacity: 1; } }
+      @keyframes showRow2 { 0%, 11% { opacity: 0; } 12%, 100% { opacity: 1; } }
+      @keyframes showRow3 { 0%, 13% { opacity: 0; } 14%, 100% { opacity: 1; } }
+      @keyframes showRow4 { 0%, 15% { opacity: 0; } 16%, 100% { opacity: 1; } }
+      @keyframes cmd2Type {
+        0%, 18% { opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        19%     { opacity: 1; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        30%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        100%    { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+      }
+      @keyframes cur2Show { 0%, 29% { opacity: 0; } 30%, 100% { opacity: 1; } }
+      @keyframes st1 {
+        0%, 15% { opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        16%     { opacity: 1; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        25%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        41%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        45%     { opacity: 1; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        46%,100%{ opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+      }
+      @keyframes st2 {
+        0%, 46% { opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        47%     { opacity: 1; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        56%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        69%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        73%     { opacity: 1; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        74%,100%{ opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+      }
+      @keyframes st3 {
+        0%, 74% { opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        75%     { opacity: 1; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+        84%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        92%     { opacity: 1; -webkit-clip-path: inset(0 0% 0 0); clip-path: inset(0 0% 0 0); }
+        96%,100%{ opacity: 0; -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+      }
+
+      .term-body { animation: termClear 16s linear infinite; }
+      .cmd1 { animation: cmd1Type 16s steps(15, end) infinite; }
+      .cur1 { animation: cur1Move 16s steps(15, end) infinite; }
+      .row1 { animation: showRow1 16s linear infinite; }
+      .row2 { animation: showRow2 16s linear infinite; }
+      .row3 { animation: showRow3 16s linear infinite; }
+      .row4 { animation: showRow4 16s linear infinite; }
+      .cmd2 { animation: cmd2Type 16s steps(26, end) infinite; }
+      .cur2-wrap { animation: cur2Show 16s linear infinite; }
+      .cur2-blink { animation: blink 1.05s infinite; }
+      .st1 { animation: st1 16s steps(34, end) infinite; }
+      .st2 { animation: st2 16s steps(34, end) infinite; }
+      .st3 { animation: st3 16s steps(34, end) infinite; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="410.5" height="212.5" rx="16" fill="#fcfafd" stroke="#e5dcef" stroke-width="1.5" />
+  <path d="M1.5 16.5 A15.5 15.5 0 0 1 17 1 L395 1 A15.5 15.5 0 0 1 410.5 16.5 L410.5 40 L1.5 40 Z" fill="#f6f2fa" />
+  <line x1="1.5" y1="40" x2="410.5" y2="40" stroke="#e5dcef" stroke-width="1" />
+  <circle cx="20" cy="21" r="4.8" fill="#f9a8d4" />
+  <circle cx="36" cy="21" r="4.8" fill="#fde047" />
+  <circle cx="52" cy="21" r="4.8" fill="#7dd3fc" />
+  <text x="206" y="25" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, Monaco, 'Liberation Mono', monospace" font-size="12">beihuNF@mac — zsh</text>
+  <rect x="373" y="16" width="9.5" height="9.5" rx="2.5" fill="#60a5fa" />
+  <rect x="386" y="16" width="9.5" height="9.5" rx="2.5" fill="#facc15" />
+
+  <g class="term-body" font-family="'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, Monaco, 'Liberation Mono', monospace" font-size="13">
+    <text class="cmd1" x="20" y="70"><tspan fill="#db2777">&gt;</tspan><tspan fill="#0284c7"> cat</tspan><tspan fill="#1f2328"> about.txt</tspan></text>
+    <rect class="cur1" x="30" y="58" width="7.5" height="14" rx="1.5" fill="#db2777" />
+
+    <g class="row1">
+      <text x="32" y="98" fill="#64748b">name</text>
+      <text x="86" y="98" fill="#64748b">:</text>
+      <text x="100" y="98" fill="#1f2328">beihuNF</text>
+    </g>
+    <g class="row2">
+      <text x="32" y="122" fill="#64748b">role</text>
+      <text x="86" y="122" fill="#64748b">:</text>
+      <text x="100" y="122" fill="#1f2328">casual tinkerer · still learning</text>
+    </g>
+    <g class="row3">
+      <text x="32" y="146" fill="#64748b">focus</text>
+      <text x="86" y="146" fill="#64748b">:</text>
+      <text x="100" y="146" fill="#1f2328">small tools, mods &amp; scripts</text>
+    </g>
+    <g class="row4">
+      <text x="32" y="170" fill="#64748b">status</text>
+      <text x="86" y="170" fill="#64748b">:</text>
+    </g>
+    <text class="st1" x="100" y="170" fill="#0284c7">breaking things, then fixing them</text>
+    <text class="st2" x="100" y="170" fill="#db2777">sipping coffee &amp; reading docs</text>
+    <text class="st3" x="100" y="170" fill="#7c3aed">tinkering with random side quests</text>
+
+    <text class="cmd2" x="20" y="196"><tspan fill="#db2777">&gt;</tspan><tspan fill="#64748b"> echo "welcome ~ ( ˊᵕˋ )"</tspan></text>
+    <g class="cur2-wrap">
+      <rect class="cur2-blink" x="236" y="184" width="7.5" height="14" rx="1.5" fill="#db2777" />
+    </g>
+  </g>
+</svg>
